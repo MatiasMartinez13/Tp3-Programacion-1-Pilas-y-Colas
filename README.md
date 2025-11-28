@@ -1,102 +1,51 @@
-Listas Enlazadas
 
-Este proyecto implementa un sistema académico utilizando listas enlazadas simples para gestionar información de estudiantes dentro de una universidad. El trabajo aplica los conceptos fundamentales de nodos, estructuras dinámicas y algoritmos de recorrido, ordenamiento y búsqueda.
+## Descripción
+El objetivo de esta etapa es demostrar el manejo de estructuras LIFO y FIFO para resolver problemas comunes en sistemas de gestión, como el historial de acciones ("Deshacer") y el procesamiento de solicitudes por orden de llegada.
 
- Estructura del Proyecto
-src/
- ├── Nodo.java
- ├── ListaEnlazada.java
- ├── MiembroUniversidad.java
- ├── Estudiante.java
- ├── Profesor.java
- ├── Universidad.java
- └── Main.java
+## Funcionalidades Nuevas
 
- Componentes Principales
- 1. Nodo
+### 1. Historial de Cambios de Notas (Uso de Pila / Stack)
+Implementamos una estructura **LIFO (Last In, First Out)** para registrar las modificaciones en las notas de los alumnos.
+* **Clase:** `HistorialCambios`
+* **Estructura:** `Pila` (basada en `ListaEnlazada`).
+* **Funcionalidad:** Permite "apilar" cada cambio de nota y "desapilar" para deshacer el último cambio realizado, restaurando el valor anterior.
+* **Entidad:** `CambioNota` (registra alumno, materia, nota anterior, nota nueva y fecha).
 
-Representa cada elemento de la lista.
+### 2. Gestor de Inscripciones (Uso de Cola / Queue)
+Implementamos una estructura **FIFO (First In, First Out)** para gestionar las solicitudes de inscripción a materias.
+* **Clase:** `GestorInscripciones`
+* **Estructura:** `Cola` (basada en `ListaEnlazada`).
+* **Funcionalidad:** Garantiza la equidad en el procesamiento; el primer estudiante en solicitar la inscripción es el primero en ser procesado.
+* **Entidad:** `SolicitudInscripcion`.
 
-Contiene:
+### 3. Métodos Recursivos
+Se implementaron algoritmos recursivos para operaciones sobre las estructuras:
+* Conteo de elementos en la Pila.
+* Procesamiento total ("vaciar") de la Cola de inscripciones.
 
-dato → objeto almacenado
+---
 
-siguiente → referencia al próximo nodo
+##  Estructura del Proyecto
 
- 2. ListaEnlazada
+### Núcleo (Estructuras de Datos)
+* **`ListaEnlazada.java`**: Se añadieron métodos para soportar el comportamiento de pila/cola (`agregarAlInicio`, `eliminarInicio`).
+* **`Pila.java`**: Implementación de comportamiento LIFO.
+* **`Cola.java`**: Implementación de comportamiento FIFO.
+* **`Nodo.java`**: Clase base para los elementos dinámicos.
 
-Implementa una lista enlazada simple con operaciones básicas:
+### Lógica de Negocio
+* **`Universidad.java`**: Controlador principal que integra el `HistorialCambios` y el `GestorInscripciones`.
+* **`HistorialCambios.java`**: Gestiona la pila de cambios.
+* **`GestorInscripciones.java`**: Gestiona la cola de solicitudes.
 
-agregar(Object dato)
+### Entidades
+* `CambioNota.java`
+* `SolicitudInscripcion.java`
+* *(Clases previas: Estudiante, Profesor, Materia, Persona, etc.)*
 
-getPrimero()
+---
 
-obtener(int indice)
+##  Ejemplos de Uso
 
-eliminar(int indice)
-
-tamaño()
-
-Conversión entre array ↔ lista
-
- 3. MiembroUniversidad
-
-Clase base para todos los miembros de la universidad (estudiantes, profesores, etc.).
-Incluye un método:
-
-obtenerInformacionCompleta()
-
- 4. Estudiante
-
-Representa un estudiante con:
-
-nombre
-
-apellido
-
-dni
-
-Métodos getter
-Incluye comparaciones por apellido para ordenamientos y búsquedas.
-
- 5. Universidad
-
-Clase que gestiona los miembros y provee algoritmos:
-
-Agregar miembros a la lista
-
-Listar miembros
-
-Ordenar estudiantes por apellido (Selection Sort)
-
-Búsqueda binaria de estudiantes por apellido
-
-Conversión de listas ↔ arrays para aplicar algoritmos
-
- 6. Main
-
-Contiene la ejecución principal:
-
-Creación de estudiantes
-
-Agregado a la universidad
-
-Listado
-
-Ordenamiento
-
-Búsqueda binaria
-
- Algoritmos Implementados
- Ordenamiento (Selection Sort)
-
-Aplica sobre un array de estudiantes según apellido.
-
- Búsqueda Binaria
-
-Permite encontrar un estudiante en el array previamente ordenado.
-
- Recorrido secuencial por Lista Enlazada
-
-Siempre utilizando nodos y referencias, sin índices.
-
+### Ejemplo: Deshacer un cambio de nota
+```java
